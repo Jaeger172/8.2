@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование блюда</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h1>🍽️ Редактировать блюдо</h1>
+</header>
+
+<section class="card">
+    <form th:action="@{/update/{id}(id=${menuItem.id})}" method="post" class="form-grid" th:object="${menuItem}">
+        <label>
+            Название блюда
+            <input type="text" name="dishName" th:field="*{dishName}" required pattern="^[A-Za-zА-Яа-яЁё\s-]+$" title="Только буквы (рус/лат), пробел и дефис">
+        </label>
+        <label>
+            Категория
+            <select name="category" required th:field="*{category}">
+                <option value="">Выберите категорию</option>
+                <option value="Супы">Супы</option>
+                <option value="Горячие блюда">Горячие блюда</option>
+                <option value="Салаты">Салаты</option>
+                <option value="Десерты">Десерты</option>
+                <option value="Напитки">Напитки</option>
+            </select>
+        </label>
+        <label>
+            Цена (₽)
+            <input type="number" name="price" step="0.01" min="0.01" th:field="*{price}" required>
+        </label>
+        <button type="submit">Сохранить изменения</button>
+    </form>
+    <a class="btn" href="/">← Назад к меню</a>
+</section>
+
+</body>
+</html>

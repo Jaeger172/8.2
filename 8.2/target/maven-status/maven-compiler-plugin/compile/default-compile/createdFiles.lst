@@ -1,0 +1,5 @@
+com/example/vacations/model/MenuItem.class
+com/example/vacations/controller/AuthController.class
+com/example/vacations/RestaurantMenuApplication.class
+com/example/vacations/controller/MenuController.class
+com/example/vacations/repository/MenuItemRepository.class

@@ -1,0 +1,310 @@
+/* Уникальное оформление для ресторанного меню */
+:root {
+  --primary: #d4af37;
+  --primary-dark: #b8941f;
+  --secondary: #8b4513;
+  --accent: #ff6b35;
+  --bg: linear-gradient(135deg, #f5f3f0 0%, #e8e2d9 100%);
+  --card: #ffffff;
+  --text: #2c1810;
+  --muted: #6b5b73;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --category-soup: #e3f2fd;
+  --category-main: #f3e5f5;
+  --category-salad: #e8f5e8;
+  --category-dessert: #fff3e0;
+  --category-drink: #e1f5fe;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.3);
+}
+
+header h1 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  margin: 0;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+}
+
+h2 { 
+  margin-top: 0; 
+  color: var(--secondary);
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+label { 
+  display: grid; 
+  gap: 8px; 
+  font-size: 16px; 
+  color: var(--muted);
+  font-weight: 500;
+}
+
+input[type="text"], 
+input[type="number"], 
+select {
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+input[type="text"]:focus, 
+input[type="number"]:focus, 
+select:focus {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+select {
+  cursor: pointer;
+  background: white;
+}
+
+button, .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  text-align: center;
+}
+
+button:hover, .btn:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+button:active, .btn:active { 
+  transform: translateY(0);
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+.btn.danger:hover {
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+th, td {
+  text-align: left;
+  padding: 15px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+thead th {
+  font-weight: 700;
+  color: var(--secondary);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-badge:contains("Супы") {
+  background: var(--category-soup);
+  color: #1565c0;
+}
+
+.category-badge:contains("Горячие блюда") {
+  background: var(--category-main);
+  color: #7b1fa2;
+}
+
+.category-badge:contains("Салаты") {
+  background: var(--category-salad);
+  color: #2e7d32;
+}
+
+.category-badge:contains("Десерты") {
+  background: var(--category-dessert);
+  color: #ef6c00;
+}
+
+.category-badge:contains("Напитки") {
+  background: var(--category-drink);
+  color: #0277bd;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.actions { 
+  display: flex; 
+  gap: 10px; 
+  flex-wrap: wrap;
+}
+
+.actions .btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 18px;
+  font-style: italic;
+}
+
+.empty-state::before {
+  content: '🍽️';
+  display: block;
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.error { 
+  color: var(--danger); 
+  margin-top: 8px; 
+  font-weight: 500;
+}
+
+footer { 
+  text-align: center;
+  color: var(--muted); 
+  margin-top: 40px; 
+  font-size: 14px;
+  padding: 20px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  header h1 {
+    font-size: 2rem;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+  
+  table {
+    font-size: 14px;
+  }
+  
+  th, td {
+    padding: 10px 8px;
+  }
+}
